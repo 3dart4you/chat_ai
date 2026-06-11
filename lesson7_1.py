@@ -6,7 +6,7 @@ price_output = 30.0
 
 class ChatDatabase:
     def create_table(self):
-        conn = sqlite3.connect('chat_history.db')
+        conn = sqlite3.connect('chat_history2.db')
         cursor = conn.cursor()
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS messages (
@@ -19,7 +19,7 @@ class ChatDatabase:
         conn.close()
 
     def load_messages(self, limit=10):
-        conn = sqlite3.connect('chat_history.db')
+        conn = sqlite3.connect('chat_history2.db')
         cursor = conn.cursor()
         cursor.execute(
             'SELECT role, content FROM messages ORDER BY id DESC LIMIT ?',
@@ -31,7 +31,7 @@ class ChatDatabase:
         return messages
 
     def save_message(self, role, content):
-        conn = sqlite3.connect('chat_history.db')
+        conn = sqlite3.connect('chat_history2.db')
         cursor = conn.cursor()
         cursor.execute(
             'INSERT INTO messages (role, content) VALUES (?, ?)',
